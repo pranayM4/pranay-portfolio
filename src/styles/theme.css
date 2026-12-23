@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+:root {
+  --brand: 253 255 255;
+  --brand-light: 253 255 255;
+  --color-void: #000000;
+  --color-accent: rgb(var(--brand-light));
+  --color-brand: rgb(var(--brand));
+  --color-muted: color-mix(in srgb, var(--color-accent) 62%, #000);
+  --color-dim: color-mix(in srgb, var(--color-accent) 44%, #000);
+  --color-outline: rgb(29 29 29);
+  --color-outline-2: rgb(45 45 45);
+  --color-line: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-line-soft: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-accent) 28%, transparent);
+
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-void);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #000;
+  }
+
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* =====================================================================
+   ATMOSPHERIC VOID BACKGROUND STACK (Axevia-inspired)
+   ===================================================================== */
+.dot-matrix-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--color-void);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-accent) 7.5%, transparent) 0.65px,
+    transparent 0.95px
+  );
+  background-size: 4px 4px;
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-accent) 2.2%, transparent) 0 1px,
+      transparent 1px 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--color-accent) 2.2%, transparent) 0 1px,
+      transparent 1px 7px
+    );
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation: noise-shift 0.6s steps(2) infinite;
+}
+
+@keyframes noise-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(2%, 1%); }
+}
+
+.scanline-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -40vh;
+  height: 38vh;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.55;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-accent) 3.8%, transparent) 50%,
+    transparent 100%
+  );
+  animation: scan-sweep 8s linear infinite;
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(180vh); }
+}
+
+/* Reduced / saver performance tier */
+html[data-perf="saver"] .noise-overlay,
+html[data-perf="saver"] .scanline-overlay {
+  animation: none;
+  opacity: 0;
+}
+
+/* =====================================================================
+   TYPOGRAPHY HELPERS
+   ===================================================================== */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 800;
+  font-variation-settings: "wdth" 68;
+  font-stretch: condensed;
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono);
+}
+
+.text-outline-hero {
+  color: transparent;
+  -webkit-text-stroke: 1.1px color-mix(in srgb, var(--color-accent) 82%, transparent);
+  font-weight: 500;
+}
+
+.heading-fade {
+  background: linear-gradient(
+    to bottom,
+    var(--color-accent) 30%,
+    color-mix(in srgb, var(--color-accent) 18%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =====================================================================
+   HOME FROSTED SPLIT PANEL
+   ===================================================================== */
+.home-panel {
+  background: rgb(12 12 12 / 0.52);
+  backdrop-filter: blur(2.6px);
+  -webkit-backdrop-filter: blur(2.6px);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 8.5%, transparent);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-perf="saver"] .home-panel {
+  background: rgb(10 10 10 / 0.78);
+  backdrop-filter: none;
+}
+
+.home-panel-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-accent) 42%, transparent) 45%,
+    color-mix(in srgb, var(--color-accent) 12%, transparent) 78%,
+    transparent 100%
+  );
+  animation: panel-rule-sweep 8s linear infinite;
+}
+
+@keyframes panel-rule-sweep {
+  0% { top: -2%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 102%; opacity: 0; }
+}
+
+/* =====================================================================
+   L-SHAPED VIEWFINDER CORNER BRACKETS
+   ===================================================================== */
+@layer components {
+.hud-corners {
+  position: relative;
+}
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  transition: width 260ms ease, height 260ms ease, border-color 260ms ease;
+}
+.hud-corners::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+.hud-corners::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.hud-corners-4 {
+  position: relative;
+}
+.hud-corners-4 > .corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hud-corners-4 > .corner.tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.hud-corners-4 > .corner.tr { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+.hud-corners-4 > .corner.bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+.hud-corners-4 > .corner.br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+}
+
+/* Dotted separator line */
+.dotted-fill {
+  flex: 1;
+  height: 1px;
+  border-bottom: 1px dotted color-mix(in srgb, var(--color-accent) 26%, transparent);
+}
+
+/* Status pulse */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Custom difference cursor */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  border-radius: 9999px;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #ffffff;
+  transition: opacity 200ms ease, scale 180ms ease;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 220ms ease,
+              border-color 220ms ease;
+}
+.cursor-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Page reveal animation — opacity only so position:fixed & position:sticky descendants never break */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.view-enter {
+  animation: view-enter 340ms ease both;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .noise-overlay,
+  .scanline-overlay,
+  .home-panel-rule,
+  .pulse-dot,
+  .view-enter {
+    animation: none !important;
+  }
+}
