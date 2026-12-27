@@ -340,13 +340,13 @@ export function ParticlePortrait({
 
       // Scale portrait to dominate center-right nicely (Axevia framing)
       const isMobile = w < 900;
-      const targetH = visibleHeight * (isMobile ? 0.94 : 1.08);
+      const targetH = visibleHeight * (isMobile ? 0.90 : 1.02);
       const scale = targetH / Math.max(1, baseHeight);
       group.scale.set(scale, scale, scale);
 
-      // Position portrait slightly right of center so left frosted panel grazes his edge cleanly
-      group.position.x = isMobile ? visibleWidth * 0.04 : visibleWidth * 0.075;
-      group.position.y = isMobile ? -visibleHeight * 0.04 : -visibleHeight * 0.03;
+      // Position headshot cleanly in center-right so eyes are crisp between glass panel & stats HUD
+      group.position.x = isMobile ? visibleWidth * 0.03 : visibleWidth * 0.095;
+      group.position.y = isMobile ? -visibleHeight * 0.04 : -visibleHeight * 0.02;
     };
 
     const resizeObserver = new ResizeObserver(handleResize);

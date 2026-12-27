@@ -89,7 +89,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <span className="corner br" />
               <div className="relative overflow-hidden aspect-[4/5] bg-black">
                 <img
-                  src="/images/pranay-about.png"
+                  src="/images/pranay-about.png?v=2"
                   alt="Pranay Ranjan studio monochrome portrait"
                   className="w-full h-full object-cover object-top"
                 />

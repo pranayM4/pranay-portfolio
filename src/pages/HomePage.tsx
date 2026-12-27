@@ -19,7 +19,7 @@ export function HomePage({ accentRgb, perfTier, pulseKey, onNavigate }: HomePage
       {/* Full-bleed Three.js 3D WebGL Instanced Particle Portrait layer */}
       <div className="absolute inset-0 z-10 pointer-events-none">
         <ParticlePortrait
-          src="/images/pranay-portrait.png"
+          src="/images/pranay-portrait.png?v=2"
           accentRgb={accentRgb}
           perfTier={perfTier}
           pulseKey={pulseKey}
